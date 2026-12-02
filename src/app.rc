@@ -1,0 +1,69 @@
+#include <windows.h>
+#include "resource.h"
+
+#pragma code_page(65001)
+
+1 RT_MANIFEST "app.manifest"
+IDI_APPICON ICON "app.ico"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "以管理员身份重新启动(&A)", IDM_FILE_RUNAS_ADMIN
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&X)",                 IDM_FILE_EXIT
+    END
+    POPUP "选项(&O)"
+    BEGIN
+        MENUITEM "前端显示 Always on Top (&T)", IDM_OPT_ALWAYS_ON_TOP
+        MENUITEM "关闭按钮隐藏到托盘(&C)",      IDM_OPT_CLOSE_TO_TRAY
+    END
+    POPUP "查看(&V)"
+    BEGIN
+        MENUITEM "立即刷新(&R)\tF5", IDM_VIEW_REFRESH
+        POPUP "更新速度(&U)"
+        BEGIN
+            MENUITEM "高 (0.5 秒)(&H)",  IDM_SPEED_HIGH
+            MENUITEM "正常 (1 秒)(&N)",  IDM_SPEED_NORMAL
+            MENUITEM "低 (2 秒)(&L)",    IDM_SPEED_LOW
+            MENUITEM "暂停刷新(&P)",     IDM_SPEED_PAUSED
+        END
+    END
+END
+
+IDR_MAINACCEL ACCELERATORS
+BEGIN
+    VK_DELETE, ID_ACCEL_KILL,      VIRTKEY
+    VK_DELETE, ID_ACCEL_KILL_TREE, VIRTKEY, SHIFT
+    VK_F5,     IDM_VIEW_REFRESH,   VIRTKEY
+    "T",       ID_ACCEL_TRIM_ALL,  VIRTKEY, CONTROL
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName",      "LegacyMemMgr Native Win32"
+            VALUE "FileDescription",  "LegacyMemMgr - Anti-Freeze Memory Monitor & Task Killer"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "LegacyMemMgr.exe"
+            VALUE "OriginalFilename", "LegacyMemMgr.exe"
+            VALUE "ProductName",      "LegacyMemMgr"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END

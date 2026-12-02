@@ -1,0 +1,27 @@
+# Build outputs
+obj/
+out/
+build/
+build_*/
+.vs/
+*.exe
+*.obj
+*.res
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.tlog
+*.log
+
+# Runtime configuration
+LegacyMemMgr.ini
+
+# Editor / IDE
+*.user
+*.suo
+*.vcxproj*
+*.sln
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
