@@ -2,6 +2,12 @@
 
 一个参考老式 Windows TaskMgr 设计理念的纯原生 Win32 计算机资源监控与应急管理程序，力求即使在系统内存耗尽、页面文件剧烈抖动等极端卡顿场景下依然能保持响应、不卡死。
 
+## 界面预览
+
+![进程监控页](docs/processes.png)
+
+![性能与告警设置页](docs/performance.png)
+
 ## 核心特点
 
 - **老式经典界面**：致敬 Windows 2000 / XP `taskmgr.exe`，零现代 UI 框架与重型运行时依赖。
